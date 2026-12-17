@@ -49,20 +49,16 @@ jobs:
           ndk-version: r30
       - name: Update go.sum
         env:
-          GOPROXY: direct
+          GOPROXY: https://proxy.golang.org,direct
           GOPRIVATE: "github.com/Infinite1st/exclave-core"
-          GONOSUMCHECK: "1"
-          GOSUMDB: "off"
         run: |
           cd library/core
           go mod tidy
       - name: Native Build
         env:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
-          GOPROXY: direct
+          GOPROXY: https://proxy.golang.org,direct
           GOPRIVATE: "github.com/Infinite1st/exclave-core"
-          GONOSUMCHECK: "1"
-          GOSUMDB: "off"
         run: |
           ./run lib core
       - name: Upload Artifacts
